@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, babe!
+  </h1>
+</body>
+</html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mehu ❤️🎉</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow:hidden;
+}
+
+.hidden{display:none;}
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:400px;
+}
+
+h1{font-size:28px;}
+
+#countdown{
+font-size:20px;
+margin-top:15px;
+font-weight:bold;
+}
+
+.cake{
+font-size:90px;
+margin:20px 0;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+p{
+font-size:16px;
+line-height:1.6;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2021/09/25/audio_3e4c7f1d5c.mp3?filename=happy-birthday-155461.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<!-- Countdown Page -->
+<div class="container" id="countdownPage">
+<h1>⏳ Countdown for Mehu’s Special Day ❤️🎂</h1>
+<div id="countdown"></div>
+</div>
+
+<!-- Birthday Page -->
+<div class="container hidden" id="birthdayPage">
+<h1>🎉🎊 Happy Birthday Mehu ❤️🎂🎊</h1>
+
+<div class="cake">🍫🎂💖</div>
+
+<p>
+Happy Birthday to the most beautiful girl in my life ❤️✨  
+May your day be filled with love 💕, laughter 😄, and endless happiness 🎊  
+You deserve all the smiles in the world 💖🌍
+</p>
+
+<p>
+You are my sweetest girlfriend 💞 and my forever favorite person 💘  
+No matter what happens, I will always stand by your side 🤝❤️  
+Our love is my biggest celebration 🎉💑✨
+</p>
+</div>
+
+<script>
+
+const birthday = new Date(2026,2,3,0,0,0).getTime();
+
+const countdownEl = document.getElementById("countdown");
+const countdownPage = document.getElementById("countdownPage");
+const birthdayPage = document.getElementById("birthdayPage");
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function create(){
+return{
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+r:Math.random()*6+4,
+color:`hsl(${Math.random()*360},100%,60%)`
+};
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+pieces.forEach((p,i)=>{
+ctx.beginPath();
+ctx.fillStyle=p.color;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=3;
+if(p.y>canvas.height){
+pieces[i]=create();
+pieces[i].y=-10;
+}
+});
+}
+
+setInterval(()=>{
+const now=new Date().getTime();
+const distance=birthday-now;
+
+if(distance<=0){
+
+countdownPage.classList.add("hidden");
+birthdayPage.classList.remove("hidden");
+
+document.getElementById("music").play().catch(()=>{});
+
+for(let i=0;i<180;i++){
+pieces.push(create());
+}
+setInterval(draw,20);
+
+return;
+}
+
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance/(1000*60*60))%24);
+const minutes=Math.floor((distance/(1000*60))%60);
+const seconds=Math.floor((distance/1000)%60);
+
+countdownEl.innerHTML=
+`${days}d ${hours}h ${minutes}m ${seconds}s left ❤️`;
+
+},1000);
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
